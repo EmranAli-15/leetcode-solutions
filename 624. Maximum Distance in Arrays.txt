@@ -1,0 +1,50 @@
+https://leetcode.com/problems/maximum-distance-in-arrays/description/
+
+
+
+class Solution:
+    def maxDistance(self, arrays: list[list[int]]) -> int:
+        mx_value = float('-inf')
+        mn_value = float('inf')
+        idx = 0
+
+        arrays_len = len(arrays)
+
+        for i in range(arrays_len):
+            arr = arrays[i]
+            n = len(arr)
+            if arr[n-1] > mx_value:
+                mx_value = arr[n-1]
+                idx = i
+
+        for i in range(arrays_len):
+            if i==idx:
+                continue
+            arr = arrays[i]
+            n = len(arr)
+            if arr[0] < mn_value:
+                mn_value = arr[0]
+
+        dis_one = abs(mx_value-mn_value)
+
+        mx_value = float('-inf')
+        mn_value = float('inf')
+        idx = 0
+
+        for i in range(arrays_len):
+            arr = arrays[i]
+            n = len(arr)
+            if arr[0] < mn_value:
+                mn_value = arr[0]
+                idx = i
+
+        for i in range(arrays_len):
+            if i==idx:
+                continue
+            arr = arrays[i]
+            n = len(arr)
+            if arr[n-1] > mx_value:
+                mx_value = arr[n-1]
+        
+        dis_two = abs(mx_value-mn_value)
+        return max(dis_one, dis_two)

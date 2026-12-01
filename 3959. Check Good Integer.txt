@@ -1,0 +1,16 @@
+https://leetcode.com/problems/check-good-integer/description/?envType=problem-list-v2&envId=math
+
+
+
+
+class Solution:
+    def checkGoodInteger(self, n: int) -> bool:
+        s = str(n)
+        digit_sum = 0
+        square_sum = 0
+
+        for n in s:
+            digit_sum += int(n)
+            square_sum += (int(n)*int(n))
+        
+        return True if square_sum-digit_sum >= 50 else False

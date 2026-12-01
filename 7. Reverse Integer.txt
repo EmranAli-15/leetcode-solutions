@@ -1,0 +1,36 @@
+https://leetcode.com/problems/reverse-integer/
+
+
+class Solution:
+    def reverse(self, x: int) -> int:
+        if x < -2147483648 or x > 2147483647:
+            return  0
+        flag = 0
+
+        string = str(x)
+        n = len(string)
+        
+        if string[0] == '-':
+            string = string[1:n]
+            string = string[::-1]
+            flag = 1
+        else:
+            string = string[::-1]
+        
+        if string[0] == '0':
+            string = string[1:n]
+
+        ans = 0
+
+        if flag:
+            for e in string:
+                ans = (ans*10)-int(e)
+                if ans < -2147483648:
+                    return 0
+        else:
+            for e in string:
+                ans = (ans*10)+int(e)
+                if ans > 2147483647:
+                    return 0
+
+        return ans

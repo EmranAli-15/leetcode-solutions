@@ -1,0 +1,44 @@
+https://leetcode.com/problems/rotate-array/description/?envType=problem-list-v2&envId=math
+
+
+
+
+class Solution:
+    def rotate(self, nums: list[int], k: int) -> None:
+        """
+        Do not return anything, modify nums in-place instead.
+        """
+
+        n = len(nums)
+        l = 0
+        r = n-1
+
+        if k>n:
+            k = k%n
+        
+        while l<r:
+            temp = nums[l]
+            nums[l] = nums[r]
+            nums[r] = temp
+            l+=1
+            r-=1
+
+        l = k
+        r = len(nums)-1
+        while l<r:
+            temp = nums[l]
+            nums[l] = nums[r]
+            nums[r] = temp
+            l+=1
+            r-=1
+
+        l = 0
+        r = k-1
+        while l<r:
+            temp = nums[l]
+            nums[l] = nums[r]
+            nums[r] = temp
+            l+=1
+            r-=1
+        
+        

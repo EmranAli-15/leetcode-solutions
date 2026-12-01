@@ -1,0 +1,22 @@
+https://leetcode.com/problems/sort-characters-by-frequency/?envType=problem-list-v2&envId=string
+
+
+
+
+class Solution:
+    def frequencySort(self, s: str) -> str:
+        store = {}
+        for ch in s:
+            if not store.get(ch):
+                store[ch] = 1
+            else:
+                store[ch] += 1
+
+        
+
+        sorted_store = dict(sorted(store.items(), key=lambda item: item[1], reverse=True))
+        ans = ""
+        for k,v in sorted_store.items():
+            for i in range(v):
+                ans+=k
+        return ans
