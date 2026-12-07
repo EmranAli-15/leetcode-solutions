@@ -1,0 +1,25 @@
+https://leetcode.com/problems/minimum-size-subarray-sum/?envType=problem-list-v2&envId=prefix-sum
+
+
+
+class Solution:
+    def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        n = len(nums)
+        l,r=0,0
+        w=n+1
+
+        _sum = 0
+        while r<n:
+            _sum+=nums[r]
+            if _sum >= target:
+                w = min(w, (r-l)+1)
+                while _sum >= target:
+                    _sum-=nums[l]
+                    l+=1
+                    if _sum >= target:
+                        w = min(w, (r-l)+1)
+            r+=1
+
+        if w>n:
+            return 0
+        return w

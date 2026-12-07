@@ -1,0 +1,13 @@
+https://leetcode.com/problems/first-matching-character-from-both-ends/description/?envType=daily-question&envId=2026-12-04
+
+
+
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        l,r = 0,len(s)-1
+        while l<=r:
+            if s[l]==s[r]:
+                return l
+            l+=1
+            r-=1
+        return -1
