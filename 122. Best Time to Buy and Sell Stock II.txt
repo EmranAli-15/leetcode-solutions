@@ -1,0 +1,20 @@
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/description/?envType=problem-list-v2&envId=greedy
+
+
+
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        my_stock = 100000
+        for_sale = 100000
+        profit = 0
+
+        for price in prices:
+            if price < for_sale:
+                profit += max((for_sale - my_stock), 0)
+                my_stock = price
+                for_sale = price
+            else:
+                for_sale = price
+        
+        profit += max((for_sale - my_stock), 0)
+        return profit

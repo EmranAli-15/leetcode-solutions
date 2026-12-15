@@ -1,0 +1,16 @@
+https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/description/?envType=daily-question&envId=2026-12-12
+
+
+
+
+class Solution:
+    def maxProduct(self, nums: List[int]) -> int:
+        nums.sort()
+        n = len(nums)
+        a = abs(nums[0]*nums[1])
+        b = abs(nums[n-1]*nums[n-2])
+        c = abs(nums[0]*nums[n-1])
+
+        mm = max({a,b,c})
+
+        return max((mm*pow(10,5)), -mm*pow(10,5))

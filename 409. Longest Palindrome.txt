@@ -1,0 +1,23 @@
+https://leetcode.com/problems/longest-palindrome/description/?envType=problem-list-v2&envId=greedy
+
+
+
+
+class Solution:
+    def longestPalindrome(self, s: str) -> int:
+        store = dict()
+        for c in s:
+            store[c] = store.get(c,0)+1
+        
+        odd = False
+        total = 0
+        for k,v in store.items():
+            if (v == 1 or v%2 == 1) and odd == False:
+                odd = True
+                total+=v
+            elif v%2 == 0:
+                total+=v
+            else:
+                total+=v-1
+        
+        return total
