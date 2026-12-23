@@ -1,0 +1,26 @@
+https://leetcode.com/problems/reverse-prefix-of-word/description/?envType=problem-list-v2&envId=stack
+
+
+
+class Solution:
+    def reversePrefix(self, word: str, ch: str) -> str:
+        idx = -1
+        n = len(word)
+
+        for i in range(n):
+            if word[i] == ch:
+                idx = i
+                break
+        
+        if idx == -1:
+            return word
+        
+        r = idx
+
+        ans = ""
+
+        while r>=0:
+            ans+=word[r]
+            r-=1
+        ans += word[idx+1:n]
+        return ans
