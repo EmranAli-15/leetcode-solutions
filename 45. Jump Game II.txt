@@ -1,0 +1,36 @@
+https://leetcode.com/problems/jump-game-ii/?envType=problem-list-v2&envId=greedy
+
+
+
+
+class Solution {
+public:
+    int jump(vector<int>& nums) {
+        int len = nums.size()-1;
+
+        int i = 0;
+        int ans = 0;
+        
+        while(true) {
+            int x = nums[i];
+            if(i>=len) break;
+            ans++;
+
+            int n = i+x;
+            int idx = i;
+            for(int j=1; j<=x; j++) {
+                if(j+i>len)break;
+                if(nums[j+i] == 0) continue;
+                else if(nums[j+i] + j+i >= n) {
+                    n = nums[j+i] + j+i;
+                    idx = j+i;
+                }
+            }
+
+            if(x+i>=len) break;
+            i = idx;
+        }
+
+        return ans;
+    }
+};

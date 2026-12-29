@@ -1,0 +1,66 @@
+https://leetcode.com/problems/score-after-flipping-matrix/description/?envType=problem-list-v2&envId=greedy
+
+
+
+
+class Solution:
+    def matrixScore(self, grid: list[list[int]]) -> int:
+        r = len(grid)
+        c = len(grid[0])
+
+        for i in range(r):
+            sr1 = ""
+            sr2 = "0b"
+            sr3 = "0b"
+            for j in range(c):
+                sr1 += str(grid[i][j])
+                sr2 += str(grid[i][j])
+
+            x = int(sr2, 2)
+            for ch in sr1:
+                if ch == '0':
+                    sr3 += '1'
+                else:
+                    sr3 += '0'
+            y = int(sr3, 2)
+
+            if x<y:
+                for j in range(c):
+                    if grid[i][j] == 0:
+                        grid[i][j] = 1
+                    else:
+                        grid[i][j] = 0
+        
+        # for i in range(r):
+        #     for j in range(c):
+        #         print(grid[i][j], end=" ")
+        #     print("\n")
+        
+        # print("\n\n")
+        
+        for i in range(c):
+            total_one = 0
+            for j in range(r):
+                if grid[j][i]:
+                    total_one += 1
+            # print(total_one)
+            if total_one < r/2:
+                for j in range(r):
+                    if grid[j][i] == 0:
+                        grid[j][i] = 1
+                    else:
+                        grid[j][i] = 0
+        
+        # for i in range(r):
+        #     for j in range(c):
+        #         print(grid[i][j], end=" ")
+        #     print("\n")
+
+        ans = 0
+        for i in range(r):
+            sr = "0b"
+            for j in range(c):
+                sr += str(grid[i][j])
+            ans += int(sr, 2)
+        
+        return ans

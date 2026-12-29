@@ -1,0 +1,34 @@
+https://leetcode.com/problems/smallest-subsequence-of-distinct-characters/description/?envType=problem-list-v2&envId=greedy
+
+
+
+
+class Solution:
+    def smallestSubsequence(self, s: str) -> str:
+        ans = list()
+        
+        m_set = set()
+        m_dict = dict()
+
+        for c in s:
+            m_dict[c] = m_dict.get(c, 0)+1
+        
+        for c in s:
+            if not m_set:
+                m_set.add(c)
+                ans.append(c)
+                m_dict[c] -= 1
+            else:
+                x = ans[-1]
+                while ans and x>c and m_dict[x]>=1 and c not in m_set:
+                    m_set.remove(x)
+                    ans.pop()
+                    if ans:
+                        x = ans[-1]
+                if c not in m_set:
+                    m_set.add(c)
+                    ans.append(c)
+                m_dict[c] -= 1
+        
+        aa = "".join(ans)
+        return aa
